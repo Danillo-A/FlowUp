@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <!--
+    A meta viewport garante que o layout seja responsivo em telas menores,
+    ajustando largura e escala inicial no mobile.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlowUp – Simples</title>
+
+  <!--
+    Importa a folha de estilos externa com todas as regras visuais do app.
+  -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!--
+    ===== CABEÇALHO FIXO (HEADER) =====
+    - Contém o nome do sistema e o botão de atalho para focar o campo "Título"
+      do formulário (facilitando a criação rápida de tarefas).
+  -->
+  <header class="top">
+    <div class="wrap top__inner">
+      <div>
+        <!--
+          Título com destaque em azul na palavra "Flow" para remeter à marca.
+        -->
+        <h1><span class="blue">Flow</span>Up</h1>
+        <!-- Subtítulo discreto -->
+        <p class="muted">Sistema de Gerenciamento de Tarefas</p>
+      </div>
+      <!--
+        Botão que, ao ser clicado, dispara no JS o foco no campo Título
+        (acessibilidade/rapidez).
+      -->
+      <button id="focusTitulo" class="btn">+ Nova Tarefa</button>
+    </div>
+  </header>
+
+  <!--
+    ===== CONTEÚDO PRINCIPAL =====
+    Agrupado dentro de .wrap para centralizar e limitar a largura do conteúdo.
+  -->
+  <main class="wrap">
+    <!--
+      ===== CARDS DE KPI =====
+      - Quatro indicadores básicos:
+        * Total de tarefas
+        * Concluídas
+        * Em andamento
+        * Atrasadas
+      - Os valores são preenchidos pelo script com base na lista atual.
+    -->
+    <section class="kpis" aria-label="Resumo">
+      <article class="card">
+        <div class="k-title">Total de Tarefas</div>
+        <div id="k-total" class="k-val">0</div>
+      </article>
+      <article class="card">
+        <div class="k-title">Concluídas</div>
+        <div id="k-done" class="k-val k-green">0</div>
+      </article>
+      <article class="card">
+        <div class="k-title">Em Andamento</div>
+        <div id="k-doing" class="k-val k-amber">0</div>
+      </article>
+      <article class="card">
+        <div class="k-title">Atrasadas</div>
+        <div id="k-late" class="k-val k-rose">0</div>
+      </article>
+    </section>
+
+    <!--
+      ===== PAINEL PRINCIPAL =====
+      Contém:
+      1) Barra com filtros de status e busca por texto.
+      2) Formulário mínimo para criar/editar tarefas.
+      3) Tabela com a lista de tarefas.
+    -->
+    <section class="panel">
+      <!--
+        --- Barra de Filtros + Busca ---
+        - Os botões com .chip trocam o filtro de status (todas/pendente/em andamento/concluída).
+        - O input #search filtra por texto no título e responsável.
+      -->
+      <div class="toolbar">
+        <div class="chips" role="tablist" aria-label="Filtros">
+          <button class="chip active" data-filter="todas" role="tab" aria-selected="true">Todas</button>
+          <button class="chip" data-filter="pendente" role="tab">Pendentes</button>
+          <button class="chip" data-filter="em_andamento" role="tab">Em Andamento</button>
+          <button class="chip" data-filter="concluida" role="tab">Concluídas</button>
+        </div>
+        <input id="search" class="search" placeholder="Pesquisar por título ou responsável" aria-label="Pesquisar" />
+      </div>
+
+      <!--
+        --- Formulário de criação/edição ---
+        - Campos:
+          * Título (obrigatório)
+          * Responsável
+          * Status (select)
+          * Prazo (data)
+        - Botões:
+          * Salvar (envia o form)
+          * Limpar (reseta os campos)
+        - Campo oculto #id:
+          usado para saber quando estamos editando uma tarefa existente.
+      -->
+      <form id="form" class="form">
+        <div class="row">
+          <label for="titulo">Título</label>
+          <input id="titulo" placeholder="Ex.: Criar landing page" required />
+        </div>
+
+        <div class="row">
+          <label for="resp">Responsável</label>
+          <input id="resp" placeholder="Ex.: Ana, João" />
+        </div>
+
+        <div class="grid">
+          <div class="row">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="pendente">Pendente</option>
+              <option value="em_andamento">Em Andamento</option>
+              <option value="concluida">Concluída</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label for="prazo">Prazo</label>
+            <input id="prazo" type="date" />
+          </div>
+
+          <div class="row">
+            <label><!-- espaço para alinhar --></label>
+            <button class="btn" type="submit">Salvar</button>
+          </div>
+
+          <div class="row">
+            <label><!-- espaço para alinhar --></label>
+            <button id="limpar" class="btn btn-out" type="button">Limpar</button>
+          </div>
+        </div>
+
+        <!--
+          Campo oculto:
+          - Preenchido ao clicar em "Editar" (JS).
+          - Vazio quando estamos criando uma nova tarefa.
+        -->
+        <input type="hidden" id="id" />
+      </form>
+
+      <!--
+        --- Lista de tarefas ---
+        - Mensagem de vazio (#empty) aparece quando não há itens.
+        - A tabela (#tbody) é montada dinamicamente pelo JS.
+      -->
+      <div class="content">
+        <p id="empty" class="empty">
+          Nenhuma tarefa cadastrada. Preencha o formulário acima e clique em “Salvar”.
+        </p>
+
+        <div id="tableWrap" class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarefa</th>
+                <th>Status</th>
+                <th>Responsável</th>
+                <th>Prazo</th>
+                <th class="muted" style="text-align:right">Ações</th>
+              </tr>
+            </thead>
+            <!--
+              O corpo da tabela é preenchido pelo JS:
+              - Cada linha possui botões para Editar, Concluir/Reabrir e Excluir.
+            -->
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--
+    Importa o script com toda a lógica (CRUD, filtros, contadores, persistência).
+  -->
+  <script src="script.js"></script>
+</body>
+</html>

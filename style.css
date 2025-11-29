@@ -1,0 +1,87 @@
+/* 
+  ===== Variáveis de tema =====
+  Centralizam cores, bordas e raio, facilitando ajustes visuais.
+*/
+:root{
+  --bg:#f6f8fc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb;
+  --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --rose:#ef4444; --r:14px
+}
+
+/* 
+  Reset simples + tipografia base.
+  Usa fontes do sistema para leveza e boa renderização cross-platform.
+*/
+*{box-sizing:border-box;font:14px/1.4 system-ui,Segoe UI,Roboto,Arial}
+body{margin:0;background:var(--bg);color:var(--text)}
+
+/* 
+  Contêiner centralizador com largura máxima e padding lateral.
+*/
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+
+/* ===== Header (topo fixo com sombra/borda) ===== */
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:5}
+.top__inner{display:flex;justify-content:space-between;align-items:center}
+h1{margin:8px 0 0;font-size:28px;letter-spacing:-.02em}
+.blue{color:var(--blue)}
+.muted{color:var(--muted)}
+
+/* Botões primário e “outline” */
+.btn{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn-out{background:#fff;border:1px solid var(--border);color:var(--text)}
+
+/* ===== Cards de KPI (grid responsivo) ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.k-title{font-weight:600;color:var(--muted)}
+.k-val{font-size:28px;font-weight:800;margin-top:6px}
+.k-green{color:var(--green)} .k-amber{color:var(--amber)} .k-rose{color:var(--rose)}
+
+/* ===== Painel principal ===== */
+.panel{background:#fff;border:1px solid var(--border);border-radius:var(--r);margin-top:12px}
+
+/* Barra superior do painel: filtros (chips) + busca */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+.chips{display:flex;gap:8px}
+.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.search{min-width:240px;border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+
+/* Formulário mínimo: linhas + grade para status/prazo/botões */
+.form{display:grid;gap:8px;padding:12px;border-bottom:1px solid var(--border)}
+.grid{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr 1fr}
+.row{display:grid;gap:6px}
+label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px}
+textarea{resize:vertical}
+
+/* Área da lista: mensagem de vazio + tabela */
+.content{padding:12px}
+.empty{color:var(--muted);text-align:center;padding:36px 10px}
+.tableWrap{display:none} /* começa oculta e aparece quando houver itens */
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted)}
+
+/* Botões de ação por linha da tabela */
+.actions{display:flex;gap:6px;justify-content:flex-end}
+.btn-sm{padding:6px 9px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.btn-danger{background:var(--rose);color:#fff;border:none}
+
+/* Badges de status (cores semânticas) */
+.status{font-size:12px;padding:4px 8px;border-radius:999px;display:inline-block}
+.s-pendente{background:#fff7e6;color:#a36000}
+.s-em_andamento{background:#e8f1ff;color:#1e40af}
+.s-concluida{background:#e8fff5;color:#0f8d6a}
+
+/* ===== Responsividade ===== */
+@media (max-width:960px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .kpis{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
